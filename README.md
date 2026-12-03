@@ -24,7 +24,7 @@ A DeepSeek Harness **skill + bundle** for statistical research. It profiles the 
 - **Tools** — `stat_profile`, `stat_plan`, `stat_run`, `stat_report`.
 - **Engine** — 14 methods, 5 chart types, `manifest.json`.
 
-> **Status:** `0.6.2`. npm publish is pending; install from this repository directory until the npm release is live.
+> **Status:** `0.6.2` has been submitted to npm and is in staged review. Until it is approved, install from this repository directory.
 
 ---
 
@@ -41,7 +41,7 @@ A DeepSeek Harness **skill + bundle** for statistical research. It profiles the 
 
 ### Desktop
 
-Open **Plugins → Add plugin**, then either choose this repository directory or enter the package name after the npm release:
+Open **Plugins → Add plugin**, then enter the package name after npm approval, or choose this repository directory:
 
 ```text
 dsh-stat-research

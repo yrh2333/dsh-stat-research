@@ -7,6 +7,7 @@ semantic versioning; DSH compatibility is declared in `package.json`.
 
 - Rewrite the README in English (`README.md`) and Simplified Chinese (`README_ZH.md`), following the structure of high-star DSH plugins: badges, hero, install paths, quick start, methods, tools, compatibility, security and documentation.
 - Add `docs/readme-hero.svg` and ship `README_ZH.md` in the npm package.
+- Submitted to npm as `dsh-stat-research@0.6.2`; npm staged review pending.
 
 ## 0.6.1
 
