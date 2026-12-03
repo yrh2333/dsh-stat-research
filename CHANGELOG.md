@@ -3,6 +3,10 @@
 All notable changes to `dsh-stat-research` are recorded here. Versions follow
 semantic versioning; DSH compatibility is declared in `package.json`.
 
+## 0.6.3
+
+- Refresh the npm package README: remove the stale staged-review note and keep the npm badges. No runtime changes.
+
 ## 0.6.2
 
 - Rewrite the README in English (`README.md`) and Simplified Chinese (`README_ZH.md`), following the structure of high-star DSH plugins: badges, hero, install paths, quick start, methods, tools, compatibility, security and documentation.

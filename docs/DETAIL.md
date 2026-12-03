@@ -29,4 +29,4 @@
 
 ## 版本
 
-0.6.2 — 中英双语 README、hero 图、14 个方法（含 LSD/Tukey）、15 例黄金测试、路径白名单。
+0.6.3 — npm README refresh；14 个方法（含 LSD/Tukey）、15 例黄金测试、路径白名单。
