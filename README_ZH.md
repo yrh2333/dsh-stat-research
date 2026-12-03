@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-0.6.2-4d6bfe">
+  <img alt="npm version" src="https://img.shields.io/npm/v/dsh-stat-research">
+  <img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-stat-research">
   <img alt="DSH" src="https://img.shields.io/badge/DSH-0.2.2--rc.3%2B-4d6bfe">
   <img alt="Node" src="https://img.shields.io/badge/Node-22%2B-339933">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB">
@@ -23,8 +24,6 @@
 - **Skill**：任务路由、提问、五阶段流程、报告规则；
 - **工具**：`stat_profile`、`stat_plan`、`stat_run`、`stat_report`；
 - **引擎**：14 个方法、5 类图表、`manifest.json`。
-
-> **状态**：`0.6.2` 已提交到 npm，正在 staged review。审核通过前请从本仓库目录安装。
 
 ---
 
@@ -41,7 +40,7 @@
 
 ### 桌面端
 
-打开 **插件 → 添加插件**，npm 审核通过后输入包名，或选择本仓库目录：
+打开 **插件 → 添加插件**，输入包名，或选择本仓库目录：
 
 ```text
 dsh-stat-research

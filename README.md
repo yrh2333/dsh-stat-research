@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-0.6.2-4d6bfe">
+  <img alt="npm version" src="https://img.shields.io/npm/v/dsh-stat-research">
+  <img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-stat-research">
   <img alt="DSH" src="https://img.shields.io/badge/DSH-0.2.2--rc.3%2B-4d6bfe">
   <img alt="Node" src="https://img.shields.io/badge/Node-22%2B-339933">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB">
@@ -23,8 +24,6 @@ A DeepSeek Harness **skill + bundle** for statistical research. It profiles the 
 - **Skill** — routing, questions, five-stage workflow, report rules.
 - **Tools** — `stat_profile`, `stat_plan`, `stat_run`, `stat_report`.
 - **Engine** — 14 methods, 5 chart types, `manifest.json`.
-
-> **Status:** `0.6.2` has been submitted to npm and is in staged review. Until it is approved, install from this repository directory.
 
 ---
 
@@ -41,7 +40,7 @@ A DeepSeek Harness **skill + bundle** for statistical research. It profiles the 
 
 ### Desktop
 
-Open **Plugins → Add plugin**, then enter the package name after npm approval, or choose this repository directory:
+Open **Plugins → Add plugin**, then enter the package name or choose this repository directory:
 
 ```text
 dsh-stat-research
