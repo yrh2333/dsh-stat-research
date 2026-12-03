@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Statistical research",
+    "description": "Profiles data, validates statistical methods, runs analyses with a fixed engine, and audits report numbers.",
+    "detail": "docs/DETAIL.md"
+  }
+}

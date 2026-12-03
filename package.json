@@ -1,0 +1,62 @@
+{
+  "name": "dsh-stat-research",
+  "version": "0.6.2",
+  "description": "Statistical research bundle for DeepSeek Harness: a stat-research skill plus profiling, method validation, fixed-engine execution, charts, and report number lock.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "registry",
+    "assets",
+    "skills",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README_ZH.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "requirements.txt",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.3",
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "test:golden": "python test/golden.py"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "statistics",
+    "data-analysis",
+    "report"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yrh2333/dsh-stat-research.git"
+  },
+  "homepage": "https://github.com/yrh2333/dsh-stat-research#readme",
+  "bugs": {
+    "url": "https://github.com/yrh2333/dsh-stat-research/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="stat-research pipeline: data and request, profile, plan, run, report">
+  <rect width="1200" height="300" rx="18" fill="#0f2438"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="60" y="58" fill="#eef3f7" font-size="30" font-weight="700">stat-research</text>
+    <text x="60" y="88" fill="#9fb3c8" font-size="16">A verified statistical analysis, from raw data to two reports.</text>
+
+    <g>
+      <rect x="60" y="130" width="190" height="86" rx="12" fill="#173b5c" stroke="#2b5f8a"/>
+      <text x="80" y="162" fill="#eef3f7" font-size="16" font-weight="600">DATA + REQUEST</text>
+      <text x="80" y="188" fill="#9fb3c8" font-size="13">CSV / TSV · SHA-256</text>
+    </g>
+    <path d="M258 173h34" stroke="#8a371f" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="300" y="130" width="180" height="86" rx="12" fill="#173b5c" stroke="#2b5f8a"/>
+      <text x="320" y="162" fill="#eef3f7" font-size="16" font-weight="600">PROFILE</text>
+      <text x="320" y="188" fill="#9fb3c8" font-size="13">types · missing · outliers</text>
+    </g>
+    <path d="M488 173h34" stroke="#8a371f" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="530" y="130" width="180" height="86" rx="12" fill="#173b5c" stroke="#2b5f8a"/>
+      <text x="550" y="162" fill="#eef3f7" font-size="16" font-weight="600">PLAN</text>
+      <text x="550" y="188" fill="#9fb3c8" font-size="13">registry · rationale</text>
+    </g>
+    <path d="M718 173h34" stroke="#8a371f" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="760" y="130" width="180" height="86" rx="12" fill="#173b5c" stroke="#2b5f8a"/>
+      <text x="780" y="162" fill="#eef3f7" font-size="16" font-weight="600">RUN</text>
+      <text x="780" y="188" fill="#9fb3c8" font-size="13">14 methods · charts</text>
+    </g>
+    <path d="M948 173h34" stroke="#8a371f" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="990" y="130" width="160" height="86" rx="12" fill="#8a371f"/>
+      <text x="1008" y="162" fill="#fff" font-size="16" font-weight="700">REPORT</text>
+      <text x="1008" y="188" fill="#f6d9cd" font-size="13">numbers locked</text>
+    </g>
+
+    <text x="60" y="262" fill="#6f879d" font-size="13">tools: stat_profile · stat_plan · stat_run · stat_report</text>
+    <text x="560" y="262" fill="#6f879d" font-size="13">outputs: fit.json · manifest.json · figures/ · two reports</text>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#8a371f"/>
+    </marker>
+  </defs>
+</svg>

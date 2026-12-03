@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to `dsh-stat-research` are recorded here. Versions follow
+semantic versioning; DSH compatibility is declared in `package.json`.
+
+## 0.6.2
+
+- Rewrite the README in English (`README.md`) and Simplified Chinese (`README_ZH.md`), following the structure of high-star DSH plugins: badges, hero, install paths, quick start, methods, tools, compatibility, security and documentation.
+- Add `docs/readme-hero.svg` and ship `README_ZH.md` in the npm package.
+
+## 0.6.1
+
+- Engine sets `sys.dont_write_bytecode = True` so imports of `common`/`templates` never create `__pycache__` inside the package.
+
+## 0.6.0
+
+- Add `pairwise` (Fisher LSD / Tukey HSD) after one-way ANOVA.
+- Fix `stat_plan` rejecting `correlation` plans: the nested parameter schema no longer requires `outcome`.
+- Preflight statsmodels for `poisson` and `did` as well as `ols`/`logit`.
+- Fix workspace path comparison on POSIX (case folding is now Windows-only).
+
+## 0.5.0
+
+- Add 13 golden tests (`test/golden.py`, `test/run.mjs`) covering all methods and one error path.
+- Add standard repository files: `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `.editorconfig`.
+- Add `npm test` entry that resolves Python and runs the golden suite.
+- Declare `engines.node >= 22`.
+
+## 0.4.2
+
+- Prevent `__pycache__` in the package: engine subprocesses run with `PYTHONDONTWRITEBYTECODE=1`.
+
+## 0.4.1
+
+- Output path allowlist: `workspaceRoot` defaults to the session cwd; escapes return `OUTSIDE_WORKSPACE`.
+
+## 0.4.0
+
+- Split the engine into `common.py` + `templates/` modules.
+- Add five methods: Mann-Whitney, Wilcoxon, Welch ANOVA, Poisson, DiD.
+- Add chart layer and `manifest.json`.
+
+## 0.3.0
+
+- Merge the skill and the plugin into one repository.
+- Add the built-in skill provider.
+- Package metadata for npm and the plugin market.
+
+## 0.2.0
+
+- Remove machine-specific paths; auto-detect Python; add `requirements.txt` and dependency preflight.
+
+## 0.1.0
+
+- First installable bundle: profiling, plan validation, engine execution, report number lock.

@@ -1,0 +1,88 @@
+{
+  "methods": {
+    "descriptive": {
+      "label": "描述统计",
+      "profiles": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9"],
+      "required": ["outcome"],
+      "implemented": true
+    },
+    "t_test": {
+      "label": "独立样本 t 检验",
+      "profiles": ["A1"],
+      "required": ["outcome", "group"],
+      "implemented": true
+    },
+    "welch_t": {
+      "label": "Welch t 检验",
+      "profiles": ["A1", "A2"],
+      "required": ["outcome", "group"],
+      "implemented": true
+    },
+    "paired_t": {
+      "label": "配对 t 检验",
+      "profiles": ["A1"],
+      "required": ["outcome", "pair_id", "group"],
+      "implemented": true
+    },
+    "mann_whitney": {
+      "label": "Mann-Whitney U",
+      "profiles": ["A1"],
+      "required": ["outcome", "group"],
+      "implemented": true
+    },
+    "wilcoxon": {
+      "label": "Wilcoxon 符号秩",
+      "profiles": ["A1"],
+      "required": ["outcome", "pair_id", "group"],
+      "implemented": true
+    },
+    "correlation": {
+      "label": "相关分析",
+      "profiles": ["A1", "A2"],
+      "required": ["x", "y"],
+      "implemented": true
+    },
+    "one_way_anova": {
+      "label": "单因素方差分析",
+      "profiles": ["A1"],
+      "required": ["outcome", "group"],
+      "implemented": true
+    },
+    "welch_anova": {
+      "label": "Welch 方差分析",
+      "profiles": ["A1"],
+      "required": ["outcome", "group"],
+      "implemented": true
+    },
+    "pairwise": {
+      "label": "两两比较（LSD/Tukey）",
+      "profiles": ["A1"],
+      "required": ["outcome", "group"],
+      "implemented": true
+    },
+    "ols": {
+      "label": "线性回归",
+      "profiles": ["A2", "A5", "A6", "A7"],
+      "required": ["outcome", "predictors"],
+      "implemented": true
+    },
+    "logit": {
+      "label": "Logistic 回归",
+      "profiles": ["A3"],
+      "required": ["outcome", "predictors"],
+      "implemented": true
+    },
+    "poisson": {
+      "label": "泊松回归",
+      "profiles": ["A4"],
+      "required": ["outcome", "predictors"],
+      "implemented": true
+    },
+    "did": {
+      "label": "双重差分",
+      "profiles": ["A7"],
+      "required": ["outcome", "treated", "post"],
+      "implemented": true
+    }
+  }
+}
