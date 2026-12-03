@@ -160,7 +160,7 @@ Skill 负责流程、提问与叙事；工具负责校验、执行与数字溯�
 ```powershell
 $env:DSH_STAT_PYTHON = "F:/path/to/python.exe"
 npm test      # 15 例黄金测试
-npm pack      # 35 个条目，约 43KB
+npm pack      # 37 个条目，约 48KB
 ```
 
 仓库已是发布形状：`package.json` 指向最终路径，`test/` 不进入 npm 包，`CHANGELOG.md` 随包发布。

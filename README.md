@@ -160,7 +160,7 @@ The skill owns sequencing, questions and narrative. The tools own validation, ex
 ```sh
 $env:DSH_STAT_PYTHON = "F:/path/to/python.exe"   # PowerShell
 npm test                                          # 15 golden tests
-npm pack                                          # 35 entries, ~43 KB
+npm pack                                          # 37 entries, ~48 KB
 ```
 
 The repository is publish-ready: `package.json` points at the final paths, `test/` stays out of the npm package, and `CHANGELOG.md` ships with it.
