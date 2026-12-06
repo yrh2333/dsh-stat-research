@@ -41,6 +41,42 @@ CEMENT = """mixing_technique,tensile_strength_lb_per_in2
 4,2765
 """
 
+FACTORIAL_56 = """pressure,temperature,yield
+200,150,90.4
+200,150,90.2
+215,150,90.7
+215,150,90.6
+230,150,90.2
+230,150,90.4
+200,160,90.1
+200,160,90.3
+215,160,90.5
+215,160,90.6
+230,160,89.9
+230,160,90.1
+200,170,90.5
+200,170,90.7
+215,170,90.8
+215,170,90.9
+230,170,90.4
+230,170,90.1
+"""
+
+FACTORIAL_516 = """row,col,value
+1,1,36
+1,2,39
+1,3,36
+1,4,32
+2,1,18
+2,2,20
+2,3,22
+2,4,20
+3,1,30
+3,2,37
+3,3,33
+3,4,34
+"""
+
 
 def make_groups():
     rng = np.random.default_rng(20261203)
@@ -225,6 +261,43 @@ class GoldenTests(EngineCase):
         pair = next(item for item in comparisons if {item["a"], item["b"]} == {"1", "2"})
         self.assert_closish(pair["diff"], -185.25, 1e-6)
         self.assert_closish(pair["p_adj"], 0.039241, 1e-5)
+
+    def test_16_factorial_anova_interaction(self):
+        fit = self.run_engine("anova", {
+            "outcome": "yield",
+            "factors": ["pressure", "temperature"],
+            "interaction": True,
+            "type": 2,
+        }, FACTORIAL_56, "factorial-56")
+        terms = {item["term"]: item for item in fit["estimates"]}
+        self.assert_closish(terms["pressure"]["f"], 21.59375, 1e-5)
+        self.assert_closish(terms["temperature"]["f"], 8.46875, 1e-5)
+        self.assert_closish(terms["pressure:temperature"]["f"], 0.96875, 1e-5)
+        self.assert_closish(terms["pressure:temperature"]["p"], 0.47000582566960675, 1e-9)
+
+    def test_17_factorial_anova_no_interaction(self):
+        fit = self.run_engine("anova", {
+            "outcome": "value",
+            "factors": ["row", "col"],
+            "interaction": False,
+            "type": 2,
+        }, FACTORIAL_516, "factorial-516")
+        terms = {item["term"]: item for item in fit["estimates"]}
+        self.assert_closish(terms["row"]["f"], 60.39884393063584, 1e-5)
+        self.assert_closish(terms["col"]["f"], 2.005780346820809, 1e-5)
+
+    def test_18_pairwise_external_mse(self):
+        fit = self.run_engine("pairwise", {
+            "outcome": "yield",
+            "group": "pressure",
+            "posthoc": "tukey",
+            "mse": 0.018,
+            "df": 13,
+        }, FACTORIAL_56, "factorial-tukey")
+        comparisons = fit["estimates"][0]["comparisons"]
+        pair = next(item for item in comparisons if {item["a"], item["b"]} == {"215", "230"})
+        self.assert_closish(pair["diff"], 0.5, 1e-9)
+        self.assertLess(pair["p_adj"], 0.001)
 
     def test_15_rejects_negative_counts(self):
         rng = np.random.default_rng(17)

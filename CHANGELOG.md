@@ -3,6 +3,13 @@
 All notable changes to `dsh-stat-research` are recorded here. Versions follow
 semantic versioning; DSH compatibility is declared in `package.json`.
 
+## 0.7.0
+
+- Add the factorial `anova` family (one/multi-factor, interactions, covariates, Type I/II/III) as the first composed method: OLS design matrix + ANOVA table + partial eta squared + diagnostics.
+- Allow `pairwise` to consume an external model `mse`/`df`, so Tukey can use the factorial error term.
+- Add the Method Synthesis Protocol (`references/method-synthesis.md`), method cards, G7–G10 gates and a two-way ANOVA card.
+- Golden tests now cover two-way interaction, two-way no-interaction and model-MSE Tukey (18 total).
+
 ## 0.6.4
 
 - Rewrite the management-report contract around the decision-maker reader: mandatory skeleton, ≥2 figures, figure-level "how to read / what it means", chart selection matrix, language and number rules.

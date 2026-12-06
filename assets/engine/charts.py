@@ -69,6 +69,40 @@ def _means_chart(df, params, result, fig_dir):
     return {"path": path, "kind": "group_means", "caption": "Group means with 95% confidence intervals."}
 
 
+def _factorial_heatmap(df, params, fig_dir):
+    factors = params.get("factors") or []
+    if len(factors) < 2:
+        return None
+    outcome = params.get("outcome")
+    data = df[[outcome] + factors].copy()
+    data[outcome] = _numeric(data[outcome])
+    for factor in factors:
+        data[factor] = data[factor].astype(str)
+    data = data.dropna()
+    if data.empty:
+        return None
+    pivot = data.pivot_table(index=factors[0], columns=factors[1], values=outcome, aggfunc="mean")
+    if pivot.empty:
+        return None
+    plt = _pyplot()
+    fig, ax = plt.subplots(figsize=(8, 7.35))
+    image = ax.imshow(pivot.values, cmap="YlOrRd", aspect="auto")
+    ax.set_xticks(range(len(pivot.columns)), [str(c) for c in pivot.columns])
+    ax.set_yticks(range(len(pivot.index)), [str(i) for i in pivot.index])
+    ax.set_xlabel(str(factors[1]))
+    ax.set_ylabel(str(factors[0]))
+    ax.set_title("Mean outcome by factor combination")
+    for i in range(pivot.shape[0]):
+        for j in range(pivot.shape[1]):
+            value = pivot.values[i, j]
+            if np.isfinite(value):
+                ax.text(j, i, f"{value:.2f}", ha="center", va="center", color="black", fontsize=9)
+    fig.colorbar(image, ax=ax, label=str(outcome))
+    path = os.path.join(fig_dir, "fig-factorial-means.png")
+    _save(fig, path)
+    return {"path": path, "kind": "factorial_means", "caption": "Mean outcome by the first two factors."}
+
+
 def _coefficient_chart(result, fig_dir):
     plt = _pyplot()
     rows = [e for e in result.get("estimates", []) if e.get("term") != "const" and isinstance(e.get("estimate"), (int, float))]
@@ -100,6 +134,26 @@ def _residuals(df, method, params):
         fitted = np.array([means[g] for g in group])
         return y - fitted, fitted
     import statsmodels.api as sm
+    if method == "anova":
+        import statsmodels.formula.api as smf
+        factors = params.get("factors") or []
+        covariates = params.get("covariates") or []
+        interaction = bool(params.get("interaction", True))
+        def q(name):
+            return 'Q("' + str(name).replace("\\", "\\\\").replace('"', '\\"') + '")'
+        terms = [f"C({q(factor)})" for factor in factors]
+        rhs = " * ".join(terms) if interaction else " + ".join(terms)
+        if covariates:
+            rhs += " + " + " + ".join(q(col) for col in covariates)
+        data = df[[outcome] + factors + covariates].copy()
+        data[outcome] = _numeric(data[outcome])
+        for factor in factors:
+            data[factor] = data[factor].astype(str)
+        for covariate in covariates:
+            data[covariate] = _numeric(data[covariate])
+        data = data.dropna()
+        model = smf.ols(f"{q(outcome)} ~ {rhs}", data=data).fit()
+        return model.resid.values, model.fittedvalues.values
     if method == "ols":
         predictors = params.get("predictors") or []
         data = df[[outcome] + predictors].apply(pd.to_numeric, errors="coerce").dropna()
@@ -182,6 +236,13 @@ def _scatter_chart(df, params, fig_dir):
 def make_charts(method, df, params, result, fig_dir, alpha):
     os.makedirs(fig_dir, exist_ok=True)
     figures = []
+    if method == "anova":
+        chart = _factorial_heatmap(df, params, fig_dir)
+        if chart:
+            figures.append(chart)
+        chart = _residual_chart(df, method, params, fig_dir)
+        if chart:
+            figures.append(chart)
     if method in ("one_way_anova", "welch_anova", "t_test", "welch_t"):
         chart = _means_chart(df, params, result, fig_dir)
         if chart:

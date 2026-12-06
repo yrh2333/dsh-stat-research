@@ -67,6 +67,13 @@ const planParameters = {
       properties: {
         outcome: { type: 'string' },
         group: { type: 'string' },
+        factors: { type: 'array', items: { type: 'string' } },
+        covariates: { type: 'array', items: { type: 'string' } },
+        interaction: { type: 'boolean' },
+        type: { type: 'integer' },
+        posthoc: { type: 'string' },
+        mse: { type: 'number' },
+        df: { type: 'integer' },
         predictors: { type: 'array', items: { type: 'string' } },
         alpha: { type: 'number' },
       },
@@ -247,7 +254,7 @@ export function apply(ctx, config = {}) {
   ctx.tools.register({
     name: 'stat_run',
     description:
-      'Run one analysis plan through the packaged Python engine and return structured fit.json plus a short summary. Auto-detects python3/python/py or uses config.pythonPath / DSH_STAT_PYTHON; requires pandas, numpy, scipy (statsmodels for regression, matplotlib for charts). Supports descriptive, t tests, Mann-Whitney, Wilcoxon, correlation, one-way/Welch ANOVA with LSD/Tukey pairwise, OLS, logit, Poisson, and DiD. Never runs free-form code; the plan selects a method and parameters only.',
+      'Run one analysis plan through the packaged Python engine and return structured fit.json plus a short summary. Auto-detects python3/python/py or uses config.pythonPath / DSH_STAT_PYTHON; requires pandas, numpy, scipy (statsmodels for regression, matplotlib for charts). Supports descriptive, t tests, Mann-Whitney, Wilcoxon, correlation, one-way/Welch ANOVA, factorial ANOVA (one or more factors via a formula, including interactions), LSD/Tukey pairwise (optionally with a model MSE), OLS, logit, Poisson, and DiD. Never runs free-form code; the plan selects a method and parameters only.',
     parameters: runParameters,
     output: {
       schema: runOutput,

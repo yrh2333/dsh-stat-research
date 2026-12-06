@@ -16,7 +16,7 @@
 
 - **判定信号**：分类因子 + 连续结局 + 每格有重复；有随机化或区组。
 - **估计对象**：组均值、处理效应、两两对比。
-- **默认方法**：`one_way_anova`；方差不齐 → `welch_anova`；有区组 → `two_way_anova` / `rcbd`；两两 → Fisher LSD 或 Tukey（在计划中写明）。
+- **默认方法**：单因子 → `one_way_anova`；两个及以上因子/交互/区组/协变量 → `anova`（`factors` + `interaction`，公式化组合方法）；方差不齐 → `welch_anova`；两两 → `pairwise`，可传模型 `mse`/`df` 用双因素误差项。仍不匹配时按 `method-synthesis.md` 合成，不要硬套。
 - **默认图**：组均值 + 95%CI、残差 Q–Q、残差 vs 拟合、残差 vs 因子；有交互时加交互图。
 - **报告重点**：设计、独立性依据、方差齐性、多重比较校正口径。
 - **常见坑**：把重复测量当独立；每格只有 1 条还做交互；LSD 不校正却宣称"总体显著"。
@@ -101,8 +101,9 @@
 |---|---|
 | 描述统计 | `descriptive` |
 | 单因素方差 | `one_way_anova` |
+| 多因素/交互/区组/协变量 | `anova`（factors + interaction + covariates） |
 | Welch 方差 | `welch_anova` |
-| 双因素/区组 | `two_way_anova` / `rcbd` |
+| 两两比较 | `pairwise`（可传模型 mse/df） |
 | 两独立组 | `t_test` / `welch_t` |
 | 配对 | `paired_t` |
 | 非参两组 | `mann_whitney` / `wilcoxon` |
@@ -116,4 +117,4 @@
 | 质量 | `control_chart`（未实现） |
 | 量表 | `cronbach`（未实现） |
 
-注册表里没有的方法：停止，说明超出范围，给两个替代；不要"近似实现"。
+注册表里没有的方法：先按 `method-synthesis.md` 找方法卡、组合原语或合成；完成验证再执行。只有方法不成立或验证失败才停止，说明缺口与恢复条件；不得静默近似，也不得把近似写成目标方法。

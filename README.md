@@ -23,7 +23,7 @@ A DeepSeek Harness **skill + bundle** for statistical research. It profiles the 
 
 - **Skill** — routing, questions, five-stage workflow, report rules.
 - **Tools** — `stat_profile`, `stat_plan`, `stat_run`, `stat_report`.
-- **Engine** — 14 methods, 5 chart types, `manifest.json`.
+- **Engine** — 15 methods, 5 chart types, `manifest.json`.
 
 ---
 
@@ -87,7 +87,7 @@ The skill then calls:
 | Family | Methods |
 |---|---|
 | Summary | `descriptive` |
-| Compare groups | `t_test`, `welch_t`, `paired_t`, `mann_whitney`, `wilcoxon`, `one_way_anova`, `welch_anova`, `pairwise` (LSD / Tukey) |
+| Compare groups | `t_test`, `welch_t`, `paired_t`, `mann_whitney`, `wilcoxon`, `one_way_anova`, `welch_anova`, `anova` (multi-factor / interaction / ANCOVA), `pairwise` (LSD / Tukey, optional model MSE) |
 | Association | `correlation` (Pearson / Spearman) |
 | Regression / GLM | `ols`, `logit`, `poisson` |
 | Causal | `did` (HC3 or cluster SE) |
@@ -158,7 +158,7 @@ The skill owns sequencing, questions and narrative. The tools own validation, ex
 
 ```sh
 $env:DSH_STAT_PYTHON = "F:/path/to/python.exe"   # PowerShell
-npm test                                          # 3 report gates + 15 golden tests
+npm test                                          # 3 report gates + 18 golden tests
 npm pack                                          # 37 entries, ~48 KB
 ```
 

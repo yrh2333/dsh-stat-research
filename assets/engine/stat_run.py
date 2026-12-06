@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(_ENGINE_DIR, "templates"))
 import anova  # noqa: E402
 import association  # noqa: E402
 import descriptive  # noqa: E402
+import factorial  # noqa: E402
 import groups  # noqa: E402
 import pairwise  # noqa: E402
 import regression  # noqa: E402
@@ -37,6 +38,7 @@ METHODS = {
     "correlation": association.correlation,
     "one_way_anova": anova.one_way_anova,
     "welch_anova": anova.welch_anova,
+    "anova": factorial.anova_factorial,
     "pairwise": pairwise.pairwise,
     "ols": regression.ols,
     "logit": regression.logit,

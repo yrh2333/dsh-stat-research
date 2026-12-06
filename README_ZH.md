@@ -23,7 +23,7 @@
 
 - **Skill**：任务路由、提问、五阶段流程、报告规则；
 - **工具**：`stat_profile`、`stat_plan`、`stat_run`、`stat_report`；
-- **引擎**：14 个方法、5 类图表、`manifest.json`。
+- **引擎**：15 个方法、5 类图表、`manifest.json`。
 
 ---
 
@@ -87,7 +87,7 @@ Skill 会依次调用：
 | 类别 | 方法 |
 |---|---|
 | 描述 | `descriptive` |
-| 组间比较 | `t_test`、`welch_t`、`paired_t`、`mann_whitney`、`wilcoxon`、`one_way_anova`、`welch_anova`、`pairwise`（LSD / Tukey） |
+| 组间比较 | `t_test`、`welch_t`、`paired_t`、`mann_whitney`、`wilcoxon`、`one_way_anova`、`welch_anova`、`anova`（多因子/交互/ANCOVA）、`pairwise`（LSD/Tukey，可传模型 MSE） |
 | 关联 | `correlation`（Pearson / Spearman） |
 | 回归 / GLM | `ols`、`logit`、`poisson` |
 | 因果 | `did`（HC3 或聚类标准误） |
@@ -158,7 +158,7 @@ Skill 负责流程、提问与叙事；工具负责校验、执行与数字溯�
 
 ```powershell
 $env:DSH_STAT_PYTHON = "F:/path/to/python.exe"
-npm test      # 3 个报告门禁 + 15 例黄金测试
+npm test      # 3 个报告门禁 + 18 例黄金测试
 npm pack      # 37 个条目，约 48KB
 ```
 
