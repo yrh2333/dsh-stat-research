@@ -3,6 +3,11 @@
 All notable changes to `dsh-stat-research` are recorded here. Versions follow
 semantic versioning; DSH compatibility is declared in `package.json`.
 
+## 0.7.1
+
+- Fix factorial ANOVA when a factor is named `A`, `B` or `C`: internally rename columns so `C` does not shadow patsy's `C()` helper.
+- Add a three-factor golden test (`A/B/C`) covering the Tutorial 3 / 6-2 design.
+
 ## 0.7.0
 
 - Add the factorial `anova` family (one/multi-factor, interactions, covariates, Type I/II/III) as the first composed method: OLS design matrix + ANOVA table + partial eta squared + diagnostics.

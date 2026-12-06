@@ -158,7 +158,7 @@ The skill owns sequencing, questions and narrative. The tools own validation, ex
 
 ```sh
 $env:DSH_STAT_PYTHON = "F:/path/to/python.exe"   # PowerShell
-npm test                                          # 3 report gates + 18 golden tests
+npm test                                          # 3 report gates + 19 golden tests
 npm pack                                          # 37 entries, ~48 KB
 ```
 

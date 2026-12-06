@@ -22,9 +22,37 @@ def formula_for(outcome, factors, covariates=None, interaction=True):
     return f"{_q(outcome)} ~ {rhs}"
 
 
-def _readable(term):
+def _readable(term, mapping=None):
     import re
-    return re.sub(r'C\(Q\("([^"]+)"\)\)', r"\1", str(term))
+    text = re.sub(r'C\(Q\("([^"]+)"\)\)', lambda m: (mapping or {}).get(m.group(1), m.group(1)), str(term))
+    for old, new in (mapping or {}).items():
+        text = text.replace(old, new)
+    return text
+
+
+def prepare_formula_data(df, outcome, factors, covariates=None, interaction=True):
+    """Rename columns to collision-free names so factors called C/Q/I do not shadow patsy."""
+    covariates = covariates or []
+    fit = pd.DataFrame(index=df.index)
+    mapping = {}
+    fit["__sr_y"] = pd.to_numeric(df[outcome], errors="coerce")
+    mapping["__sr_y"] = outcome
+    for i, factor in enumerate(factors):
+        name = f"__sr_f{i}"
+        fit[name] = df[factor].astype(str)
+        mapping[name] = factor
+    for i, covariate in enumerate(covariates):
+        name = f"__sr_x{i}"
+        fit[name] = pd.to_numeric(df[covariate], errors="coerce")
+        mapping[name] = covariate
+    fit = fit.dropna()
+    formula = formula_for(
+        "__sr_y",
+        [f"__sr_f{i}" for i in range(len(factors))],
+        [f"__sr_x{i}" for i in range(len(covariates))],
+        interaction,
+    )
+    return fit, formula, mapping
 
 
 def anova_factorial(df, params, alpha):
@@ -47,19 +75,11 @@ def anova_factorial(df, params, alpha):
     for col in factors + covariates:
         require(df, col)
 
-    columns = [outcome] + factors + covariates
-    data = df[columns].copy()
-    data[outcome] = as_numeric(data[outcome], outcome)
-    for factor in factors:
-        data[factor] = data[factor].astype(str)
-    for covariate in covariates:
-        data[covariate] = as_numeric(data[covariate], covariate)
-    data = data.dropna()
-    y = finite(data[outcome].values, outcome)
+    data, formula, mapping = prepare_formula_data(df, outcome, factors, covariates, interaction)
+    y = finite(data["__sr_y"].values, outcome)
     if len(y) < 4:
         fail("SMALL_SAMPLE", "factorial ANOVA needs at least 4 observations")
 
-    formula = formula_for(outcome, factors, covariates, interaction)
     try:
         model = smf.ols(formula, data=data).fit()
     except Exception as exc:
@@ -90,7 +110,7 @@ def anova_factorial(df, params, alpha):
         p_val = float(row["PR(>F)"]) if pd.notna(row["PR(>F)"]) else None
         eta = ss / (ss + resid_ss) if (ss + resid_ss) > 0 else None
         estimates.append({
-            "term": _readable(term),
+            "term": _readable(term, mapping),
             "f": f_stat,
             "df": [df_num, resid_df],
             "p": p_val,
@@ -108,7 +128,8 @@ def anova_factorial(df, params, alpha):
 
     residuals = np.asarray(model.resid, dtype=float)
     diagnostics = [shapiro(residuals, "residuals")]
-    cells = [group[outcome].values.astype(float) for _, group in data.groupby(factors, dropna=True)]
+    cells = [group["__sr_y"].values.astype(float) for _, group in data.groupby(
+        [f"__sr_f{i}" for i in range(len(factors))], dropna=True)]
     cells = [cell for cell in cells if len(cell) >= 2]
     if len(cells) >= 2 and all(len(cell) >= 3 for cell in cells) and all(np.var(cell) > 0 for cell in cells):
         lev_stat, lev_p = stats.levene(*cells, center="median")

@@ -77,6 +77,33 @@ FACTORIAL_516 = """row,col,value
 3,4,34
 """
 
+FACTORIAL_62 = """A,B,C,life
+-1,-1,-1,22
+-1,-1,-1,31
+-1,-1,-1,25
+1,-1,-1,32
+1,-1,-1,43
+1,-1,-1,29
+-1,1,-1,35
+-1,1,-1,34
+-1,1,-1,50
+1,1,-1,55
+1,1,-1,47
+1,1,-1,46
+-1,-1,1,44
+-1,-1,1,45
+-1,-1,1,38
+1,-1,1,40
+1,-1,1,37
+1,-1,1,36
+-1,1,1,60
+-1,1,1,50
+-1,1,1,54
+1,1,1,39
+1,1,1,41
+1,1,1,47
+"""
+
 
 def make_groups():
     rng = np.random.default_rng(20261203)
@@ -298,6 +325,18 @@ class GoldenTests(EngineCase):
         pair = next(item for item in comparisons if {item["a"], item["b"]} == {"215", "230"})
         self.assert_closish(pair["diff"], 0.5, 1e-9)
         self.assertLess(pair["p_adj"], 0.001)
+
+    def test_19_factorial_three_factors_named_abc(self):
+        fit = self.run_engine("anova", {
+            "outcome": "life",
+            "factors": ["A", "B", "C"],
+            "interaction": True,
+            "type": 2,
+        }, FACTORIAL_62, "factorial-62")
+        terms = {item["term"]: item for item in fit["estimates"]}
+        self.assert_closish(terms["B"]["f"], 25.546961325966908, 1e-5)
+        self.assert_closish(terms["C"]["f"], 9.287292817679575, 1e-5)
+        self.assert_closish(terms["A:C"]["f"], 15.519337016574577, 1e-5)
 
     def test_15_rejects_negative_counts(self):
         rng = np.random.default_rng(17)

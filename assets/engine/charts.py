@@ -136,23 +136,13 @@ def _residuals(df, method, params):
     import statsmodels.api as sm
     if method == "anova":
         import statsmodels.formula.api as smf
+        from factorial import prepare_formula_data
         factors = params.get("factors") or []
         covariates = params.get("covariates") or []
         interaction = bool(params.get("interaction", True))
-        def q(name):
-            return 'Q("' + str(name).replace("\\", "\\\\").replace('"', '\\"') + '")'
-        terms = [f"C({q(factor)})" for factor in factors]
-        rhs = " * ".join(terms) if interaction else " + ".join(terms)
-        if covariates:
-            rhs += " + " + " + ".join(q(col) for col in covariates)
-        data = df[[outcome] + factors + covariates].copy()
-        data[outcome] = _numeric(data[outcome])
-        for factor in factors:
-            data[factor] = data[factor].astype(str)
-        for covariate in covariates:
-            data[covariate] = _numeric(data[covariate])
-        data = data.dropna()
-        model = smf.ols(f"{q(outcome)} ~ {rhs}", data=data).fit()
+        data, formula, _ = prepare_formula_data(
+            df, outcome, factors, covariates, interaction)
+        model = smf.ols(formula, data=data).fit()
         return model.resid.values, model.fittedvalues.values
     if method == "ols":
         predictors = params.get("predictors") or []
