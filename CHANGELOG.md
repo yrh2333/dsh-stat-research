@@ -3,6 +3,12 @@
 All notable changes to `dsh-stat-research` are recorded here. Versions follow
 semantic versioning; DSH compatibility is declared in `package.json`.
 
+## 0.6.4
+
+- Rewrite the management-report contract around the decision-maker reader: mandatory skeleton, ≥2 figures, figure-level "how to read / what it means", chart selection matrix, language and number rules.
+- Add the G6 visual gate: `stat_report` accepts `min_figures` and returns `FIGURES_MISSING` when a management report has too few embedded figures.
+- Add `test/report.mjs` covering the number lock, the figure gate and the untraced-number path.
+
 ## 0.6.3
 
 - Refresh the npm package README: remove the stale staged-review note and keep the npm badges. No runtime changes.

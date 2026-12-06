@@ -1,6 +1,6 @@
 {
   "name": "dsh-stat-research",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "Statistical research bundle for DeepSeek Harness: a stat-research skill plus profiling, method validation, fixed-engine execution, charts, and report number lock.",
   "type": "module",
   "main": "./index.js",

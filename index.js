@@ -131,6 +131,10 @@ const reportParameters = {
       items: { type: 'number' },
       description: 'Structural numbers allowed without a fit source (e.g. alpha, 95).',
     },
+    min_figures: {
+      type: 'integer',
+      description: 'Minimum embedded figures; use 2 for management reports.',
+    },
   },
   required: ['draft_path', 'fit_path'],
   additionalProperties: false,
@@ -141,6 +145,9 @@ const reportOutput = {
   properties: {
     ok: { type: 'boolean' },
     checked: { type: 'integer' },
+    figures: { type: 'integer' },
+    min_figures: { type: 'integer' },
+    reason: { type: 'string' },
     untraced: { type: 'array', items: { type: 'string' } },
     table: { type: 'string' },
     audit_path: { type: 'string' },
@@ -289,14 +296,16 @@ export function apply(ctx, config = {}) {
   ctx.tools.register({
     name: 'stat_report',
     description:
-      'Audit a Markdown report against fit.json: every number in the draft must trace to a number in fit.json (or an explicitly allowed structural number), and returns a standard results table. Use before delivering any report. Returns ok=false with untraced numbers when the draft contains fabricated values.',
+      'Audit a Markdown report against fit.json: every number in the draft must trace to a number in fit.json (or an explicitly allowed structural number), and optionally require a minimum number of embedded figures (use min_figures=2 for management reports). Returns a standard results table. Returns ok=false with untraced numbers or FIGURES_MISSING.',
     parameters: reportParameters,
     output: {
       schema: reportOutput,
       render: (_args, value) => text(
         value.ok
-          ? `number lock passed: ${value.checked} numbers checked\n\n${value.table}`
-          : `number lock failed: untraced ${value.untraced.join(', ')}\n\n${value.table}`,
+          ? `number lock passed: ${value.checked} numbers checked, ${value.figures} figures\n\n${value.table}`
+          : value.reason === 'FIGURES_MISSING'
+            ? `report rejected: ${value.figures} figures, minimum ${value.min_figures}\n\n${value.table}`
+            : `number lock failed: untraced ${value.untraced.join(', ')}\n\n${value.table}`,
       ),
     },
     async execute(args, exec) {
@@ -305,6 +314,7 @@ export function apply(ctx, config = {}) {
         fitPath: args.fit_path,
         outPath: args.out_path ? resolveWorkspacePath(workspaceRootFor(exec), args.out_path) : undefined,
         allowNumbers: args.allow_numbers,
+        minFigures: args.min_figures,
       })
       return { ...audit, table }
     },

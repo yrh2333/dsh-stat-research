@@ -5,6 +5,7 @@ Two layers:
 | 层 | 文件 | 作用 |
 |---|---|---|
 | 黄金测试 | `golden.py` | 14 个方法与 1 条错误路径的固定期望值，检测环境迁移与重构回归 |
+| 报告门禁 | `report.mjs` | 数字锁定、`min_figures` 视觉门禁、未溯源数字拒绝 |
 | 工具/集成 | `../方案/test/bundle-smoke.mjs`、`merge-smoke.mjs`（仓库外） | 工具 schema、路径白名单、skill provider、图表/manifest |
 
 ## 运行
@@ -14,7 +15,7 @@ $env:DSH_STAT_PYTHON = "F:/path/to/python.exe"
 npm test
 ```
 
-`run.mjs` 解析 Python、检查 pandas/numpy/scipy/statsmodels，再以同一解释器运行 `golden.py`。夹具在临时目录生成，不写工作区。
+`run.mjs` 先跑 `report.mjs` 的 3 个报告门禁用例，再解析 Python、检查 pandas/numpy/scipy/statsmodels，并以同一解释器运行 `golden.py`。夹具在临时目录生成，不写工作区。
 
 ## 期望值来源
 
